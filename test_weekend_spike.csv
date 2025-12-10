@@ -1,0 +1,7 @@
+employee_id,employee_name,department,queue,skill_group,shift_start,shift_end,scheduled_hours,absence_date,is_absent,absence_reason_text,sms_text,channel
+EMP301,Rahul Shah,Health Insurance,Customer Service,Voice_L1,2025-12-13T09:00,2025-12-13T18:00,9,2025-12-13,1,Fever and weakness,Rahul EMP301 I have fever and weakness and cannot join the Saturday shift.,SMS
+EMP302,Anita Roy,Health Insurance,Customer Service,Voice_L1,2025-12-13T09:00,2025-12-13T18:00,9,2025-12-13,1,Family function,EMP302 here I have a family function and will be absent today.,SMS
+EMP303,Manoj Kumar,Health Insurance,Customer Service,Voice_L1,2025-12-14T09:00,2025-12-14T18:00,9,2025-12-14,1,Cold and fever,I have cold and fever and will not attend the Sunday shift.,SMS
+EMP304,Kavita Jain,Health Insurance,Customer Service,Voice_L1,2025-12-14T09:00,2025-12-14T18:00,9,2025-12-14,1,Travel emergency,Kavita EMP304 I need to travel urgently and cannot log in.,WhatsApp
+EMP305,Vijay Rao,Health Insurance,Customer Service,Voice_L1,2025-12-15T09:00,2025-12-15T18:00,9,2025-12-15,0,,,SMS
+EMP306,Ritu Gupta,Health Insurance,Customer Service,Voice_L1,2025-12-15T09:00,2025-12-15T18:00,9,2025-12-15,0,,,SMS

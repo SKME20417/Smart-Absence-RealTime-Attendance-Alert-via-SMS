@@ -1,0 +1,9 @@
+employee_id,employee_name,department,queue,skill_group,shift_start,shift_end,scheduled_hours,absence_date,is_absent,absence_reason_text,sms_text,channel
+EMP501,Aarti Singh,Health Insurance,Claims,Claims_L1,2025-12-09T09:00,2025-12-09T18:00,9,2025-12-09,1,Doctor visit,Aarti EMP501 I have a doctor visit and will be absent.,Email
+EMP502,Deepak Yadav,P&C Insurance,Billing,Billing_L1,2025-12-09T10:00,2025-12-09T19:00,9,2025-12-09,0,,,SMS
+EMP503,Swati Ghosh,Health Insurance,Customer Service,Chat_L1,2025-12-08T09:00,2025-12-08T18:00,9,2025-12-08,1,Family emergency with parents,I have a family emergency with my parents and cannot log in today.,WhatsApp
+EMP504,Nitin Rao,Life Insurance,Claims,Claims_L2,2025-12-08T09:00,2025-12-08T18:00,9,2025-12-08,0,,,SMS
+EMP505,Isha Thakur,P&C Insurance,Billing,Billing_L1,2025-12-07T13:00,2025-12-07T22:00,9,2025-12-07,1,Back pain,I am facing severe back pain and will be absent for my shift.,SMS
+EMP506,Kunal Singh,Health Insurance,Customer Service,Voice_L1,2025-12-07T09:00,2025-12-07T18:00,9,2025-12-07,0,,,Email
+EMP507,Riya Dutta,Life Insurance,Renewals,Renewals_L2,2025-12-06T09:00,2025-12-06T18:00,9,2025-12-06,1,Flu and cold,Riya EMP507 I have flu and cold and wont be able to work today.,SMS
+EMP508,Ashish Jain,Health Insurance,Claims,Claims_L1,2025-12-06T09:00,2025-12-06T18:00,9,2025-12-06,0,,,SMS

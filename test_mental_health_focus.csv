@@ -1,0 +1,6 @@
+employee_id,employee_name,department,queue,skill_group,shift_start,shift_end,scheduled_hours,absence_date,is_absent,absence_reason_text,sms_text,channel
+EMP401,Sameer Khan,Life Insurance,Renewals,Renewals_L1,2025-12-01T09:00,2025-12-01T18:00,9,2025-12-01,1,Stress and burnout,Sameer EMP401 I am facing burnout and need a mental health day.,SMS
+EMP402,Neha Agarwal,Life Insurance,Renewals,Renewals_L1,2025-12-02T09:00,2025-12-02T18:00,9,2025-12-02,1,Anxiety and stress,I am experiencing anxiety and stress and will not be able to log in today.,Email
+EMP403,Karan Patel,Life Insurance,Renewals,Renewals_L1,2025-12-03T09:00,2025-12-03T18:00,9,2025-12-03,1,Mental health break,Karan EMP403 I need a mental health break and cannot join.,SMS
+EMP404,Priya Menon,Life Insurance,Renewals,Renewals_L1,2025-12-04T09:00,2025-12-04T18:00,9,2025-12-04,0,,,SMS
+EMP405,Arvind Joshi,Life Insurance,Renewals,Renewals_L1,2025-12-05T09:00,2025-12-05T18:00,9,2025-12-05,1,Heavy stress,Arvind here feeling heavy stress and I need to take leave.,SMS

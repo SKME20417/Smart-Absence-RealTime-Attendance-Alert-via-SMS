@@ -1,0 +1,11 @@
+employee_id,employee_name,department,queue,skill_group,shift_start,shift_end,scheduled_hours,absence_date,is_absent,absence_reason_text,sms_text,channel
+EMP201,Ravi Kumar,Health Insurance,Claims,Claims_L1,2025-12-09T09:00,2025-12-09T18:00,9,2025-12-09,1,Fever and body pain,Hi this is EMP201 I have fever and body pain and will be absent today.,SMS
+EMP202,Shweta Rao,Health Insurance,Customer Service,Voice_L1,2025-12-09T13:00,2025-12-09T22:00,9,2025-12-09,0,,,SMS
+EMP203,Imran Ali,Life Insurance,Renewals,Renewals_L1,2025-12-08T09:00,2025-12-08T18:00,9,2025-12-08,1,Family emergency travel,EMP203 here I need to travel for a family emergency and cannot join my shift.,WhatsApp
+EMP204,Pooja Singh,P&C Insurance,Billing,Billing_L1,2025-12-08T10:00,2025-12-08T19:00,9,2025-12-08,0,,,SMS
+EMP205,Vikas Jain,Health Insurance,Customer Service,Chat_L1,2025-12-07T09:00,2025-12-07T18:00,9,2025-12-07,1,Cold and cough,I have cold and cough and will not be able to work today.,SMS
+EMP206,Tanvi Sharma,Life Insurance,Claims,Claims_L2,2025-12-07T09:00,2025-12-07T18:00,9,2025-12-07,0,,,Email
+EMP207,Arjun Mehta,P&C Insurance,Billing,Billing_L1,2025-12-06T13:00,2025-12-06T22:00,9,2025-12-06,1,Stress and mental fatigue,I am feeling heavy stress and mental fatigue and need a day off.,SMS
+EMP208,Divya Nair,Health Insurance,Customer Service,Voice_L1,2025-12-06T09:00,2025-12-06T18:00,9,2025-12-06,0,,,SMS
+EMP209,Suresh Das,Health Insurance,Claims,Claims_L1,2025-12-05T09:00,2025-12-05T18:00,9,2025-12-05,1,Migraine headache,Hi this is EMP209 I have a migraine headache and cannot join today.,SMS
+EMP210,Meera Iyer,Life Insurance,Renewals,Renewals_L2,2025-12-05T09:00,2025-12-05T18:00,9,2025-12-05,0,,,SMS

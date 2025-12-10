@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Absence – Real-Time Attendance Alert via SMS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-logo">
+      <span class="app-logo-mark">SA</span>
+      <div class="app-logo-text">
+        <div class="app-logo-title">Smart Absence</div>
+        <div class="app-logo-subtitle">Real-Time Attendance Alert via SMS</div>
+      </div>
+    </div>
+    <div class="app-header-meta">
+      <span class="app-badge">AI-Powered</span>
+      <span class="app-badge app-badge-outline">EXL-Ready Prototype</span>
+    </div>
+  </header>
+
+  <nav class="app-nav">
+    <button class="nav-tab active" data-section="dashboard">Dashboard</button>
+    <button class="nav-tab" data-section="sms-analyzer">SMS & NLP Engine</button>
+    <button class="nav-tab" data-section="analytics">AI Analytics</button>
+    <button class="nav-tab" data-section="help">How It Works</button>
+  </nav>
+
+  <main class="app-main">
+    <!-- GLOBAL CONTROLS: DATA SOURCES -->
+    <section class="data-source-panel">
+      <div class="panel-header">
+        <h2>Data Sources</h2>
+        <p>Use sample data or upload your own absence data (CSV).</p>
+      </div>
+      <div class="data-source-actions">
+        <button id="loadSampleBtn" class="btn btn-primary">Load Sample Data</button>
+
+        <div class="file-upload-group">
+          <label for="csvUpload" class="btn btn-secondary">Upload CSV Data</label>
+          <input type="file" id="csvUpload" accept=".csv" />
+          <span id="uploadStatus" class="upload-status">No file uploaded</span>
+        </div>
+
+        <a href="sample_absence_data.csv" download class="btn btn-ghost">
+          Download Sample CSV
+        </a>
+      </div>
+      <div class="data-source-meta">
+        <span id="dataSummary">No dataset loaded.</span>
+      </div>
+    </section>
+
+    <!-- DASHBOARD SECTION -->
+    <section id="dashboard" class="section section-active">
+      <div class="section-header">
+        <h1>AI Operations Command Center</h1>
+        <p>
+          Real-time view of absences, their operational impact, and AI-driven Workforce Management (WFM) recommendations.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card kpi-card">
+          <div class="kpi-label">Total Employees in Dataset</div>
+          <div class="kpi-value" id="kpiTotalEmployees">–</div>
+          <div class="kpi-footnote" id="kpiTotalEmployeesNote">Load data to see totals.</div>
+        </div>
+
+        <div class="card kpi-card">
+          <div class="kpi-label">Absences Today</div>
+          <div class="kpi-value" id="kpiAbsencesToday">–</div>
+          <div class="kpi-footnote" id="kpiAbsencesTodayNote">Based on absence_date in dataset.</div>
+        </div>
+
+        <div class="card kpi-card">
+          <div class="kpi-label">AI Risk Signal</div>
+          <div class="kpi-value" id="kpiRiskSignal">–</div>
+          <div class="risk-pill" id="kpiRiskPill">No data</div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>Real-Time Queue Impact</h2>
+            <p>AI-simulated SLA risk based on current staffing vs required staffing.</p>
+          </div>
+          <div class="table-wrapper">
+            <table class="table" id="queueImpactTable">
+              <thead>
+                <tr>
+                  <th>Queue</th>
+                  <th>Skill Group</th>
+                  <th>Department</th>
+                  <th>Required Staff</th>
+                  <th>Available Staff</th>
+                  <th>Coverage %</th>
+                  <th>SLA Risk</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Filled by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>AI WFM Optimization Suggestions</h2>
+            <p>Generated from absence and coverage patterns.</p>
+          </div>
+          <ul class="suggestions-list" id="suggestionsList">
+            <li class="suggestion-placeholder">
+              Load sample data or upload a CSV to see AI-driven WFM suggestions.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Recent Absence Events (NLP + Sentiment)</h2>
+          <p>Last parsed SMS-driven absence records.</p>
+        </div>
+        <div class="table-wrapper">
+          <table class="table" id="recentAbsenceTable">
+            <thead>
+              <tr>
+                <th>Employee ID</th>
+                <th>Name</th>
+                <th>Dept</th>
+                <th>Reason Category</th>
+                <th>Sentiment</th>
+                <th>Channel</th>
+                <th>Absence Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Filled by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SMS & NLP ENGINE SECTION -->
+    <section id="sms-analyzer" class="section">
+      <div class="section-header">
+        <h1>SMS Absence NLP Engine</h1>
+        <p>
+          Simulate how the system reads free-text SMS, normalizes it, classifies reason & sentiment,
+          and auto-generates Outlook emails to WFM and supervisors.
+        </p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>1. Enter SMS Text</h2>
+            <p>Free-form text; no template needed (NLP-style parsing).</p>
+          </div>
+
+          <label for="smsInput" class="field-label">Employee SMS</label>
+          <textarea id="smsInput" class="textarea" rows="6" placeholder="Example: 
+Hi, this is EMP101. I am not feeling well today, having fever. Won’t be able to join my 9 AM shift."></textarea>
+
+          <div class="field-row">
+            <div>
+              <label for="smsReceivedAt" class="field-label">Received At (Simulated)</label>
+              <input type="datetime-local" id="smsReceivedAt" class="input" />
+            </div>
+            <div>
+              <label for="smsChannel" class="field-label">Channel</label>
+              <select id="smsChannel" class="input">
+                <option value="SMS">SMS</option>
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="Email">Email</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="runNlpBtn" class="btn btn-primary">Run AI Parsing</button>
+          <span id="smsStatus" class="upload-status">Awaiting input</span>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>2. AI Interpretation</h2>
+            <p>Standardized absence entry derived from the SMS.</p>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="info-block">
+              <div class="info-label">Employee ID</div>
+              <div class="info-value" id="aiEmpId">–</div>
+            </div>
+            <div class="info-block">
+              <div class="info-label">Employee Name (if mapped)</div>
+              <div class="info-value" id="aiEmpName">–</div>
+            </div>
+
+            <div class="info-block">
+              <div class="info-label">Reason Category</div>
+              <div class="info-value" id="aiReasonCategory">–</div>
+            </div>
+            <div class="info-block">
+              <div class="info-label">Sentiment</div>
+              <div class="info-value" id="aiSentiment">–</div>
+            </div>
+
+            <div class="info-block">
+              <div class="info-label">Absence Date</div>
+              <div class="info-value" id="aiAbsenceDate">–</div>
+            </div>
+            <div class="info-block">
+              <div class="info-label">Channel</div>
+              <div class="info-value" id="aiChannel">–</div>
+            </div>
+          </div>
+
+          <div class="card-subsection">
+            <h3>Normalized Absence Record</h3>
+            <table class="table mini-table">
+              <tbody>
+                <tr><th>Employee ID</th><td id="normEmpId">–</td></tr>
+                <tr><th>Absence Type</th><td id="normType">–</td></tr>
+                <tr><th>Reason Category</th><td id="normReason">–</td></tr>
+                <tr><th>Sentiment</th><td id="normSentiment">–</td></tr>
+                <tr><th>Timestamp</th><td id="normTimestamp">–</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>3. Auto-Generated Outlook Email</h2>
+            <p>Automated email notification to WFM and Supervisor based on validated absence.</p>
+          </div>
+
+          <div class="email-preview">
+            <div class="email-row"><span class="email-label">To:</span> <span id="emailTo">wfm-team@company.com; supervisor@company.com</span></div>
+            <div class="email-row"><span class="email-label">Subject:</span> <span id="emailSubject">[ABSENCE ALERT] – EMPXXX – Date</span></div>
+            <div class="email-row email-body">
+              <pre id="emailBody">Run the AI parsing to generate email content.</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>4. Operational Impact Snapshot</h2>
+            <p>Real-time simulation of how this single absence affects queues and SLAs.</p>
+          </div>
+
+          <div class="impact-summary">
+            <div class="info-block">
+              <div class="info-label">Primary Queue Affected</div>
+              <div class="info-value" id="impactQueue">–</div>
+            </div>
+            <div class="info-block">
+              <div class="info-label">Coverage After Absence</div>
+              <div class="info-value" id="impactCoverage">–</div>
+            </div>
+            <div class="info-block">
+              <div class="info-label">SLA Risk</div>
+              <div class="info-value" id="impactRisk">–</div>
+            </div>
+          </div>
+
+          <div class="card-subsection">
+            <h3>AI Recommendation</h3>
+            <p id="impactRecommendation">
+              Load data and run SMS parsing to see targeted recommendations for this absence.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYTICS SECTION -->
+    <section id="analytics" class="section">
+      <div class="section-header">
+        <h1>AI Analytics & Forecasting</h1>
+        <p>
+          Predictive-style insights on absenteeism trends, seasonality, and department-level patterns
+          for WFM planning.
+        </p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>Absences by Day of Week</h2>
+            <p>Helps identify peak absence days for proactive staffing.</p>
+          </div>
+
+          <div class="chart" id="dowChart">
+            <!-- Simple bar chart built with divs -->
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Reasons Breakdown</h2>
+            <p>AI-derived categories: Medical, Family Emergency, Mental Health, Other.</p>
+          </div>
+          <div class="chart" id="reasonChart">
+            <!-- Simple bar chart built with divs -->
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>AI Commentary for WFM</h2>
+        </div>
+        <ul class="insights-list" id="aiInsightsList">
+          <li>No dataset loaded. Load sample data or upload your own to see AI-style insights.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- HELP / HOW IT WORKS SECTION -->
+    <section id="help" class="section">
+      <div class="section-header">
+        <h1>How This Prototype Implements the Idea</h1>
+        <p>
+          Explanation of how each feature maps to your concept: NLP-driven SMS, automated Outlook integration,
+          predictive analytics, WFM optimization, and real-time impact simulation.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>1. Natural Language Processing (NLP)</h2>
+        <ul>
+          <li>Free-text SMS is entered in the SMS & NLP Engine section.</li>
+          <li>Frontend logic parses:
+            <ul>
+              <li>Employee ID patterns (e.g., EMP101, id 101).</li>
+              <li>Absence intent words (e.g., “not feeling well”, “won’t join”, “emergency”).</li>
+              <li>Reason keywords for categorization (medical, family emergency, mental health, other).</li>
+            </ul>
+          </li>
+          <li>Result is a standardized absence record shown as “Normalized Absence Record”.</li>
+        </ul>
+
+        <h2>2. Automated Outlook Integration</h2>
+        <ul>
+          <li>Once parsing is “successful”, the prototype auto-builds an Outlook-style email.</li>
+          <li>Includes employee ID, name (if mapped from dataset), time received, reason, and channel.</li>
+          <li>This simulates how a backend integration would push to WFM and supervisors.</li>
+        </ul>
+
+        <h2>3. Predictive Analytics & Trends</h2>
+        <ul>
+          <li>Loaded data feeds “Absences by Day of Week” and “Reasons Breakdown” charts.</li>
+          <li>AI-style text insights describe potential staffing and policy actions.</li>
+        </ul>
+
+        <h2>4. Workforce Management (WFM) Optimization</h2>
+        <ul>
+          <li>Queue Impact table simulates current vs required staffing.</li>
+          <li>AI suggestions propose:
+            <ul>
+              <li>Shift swaps.</li>
+              <li>Overtime triggers.</li>
+              <li>Rebalancing multi-skilled agents.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2>5. Real-Time Absence Impact Simulation</h2>
+        <ul>
+          <li>Each parsed SMS updates a “single-absence” impact panel in the SMS section.</li>
+          <li>Dashboard queue table acts as a portfolio view of SLA impact.</li>
+        </ul>
+
+        <p class="footnote">
+          Note: This is a frontend-only prototype – AI/NLP and predictive logic are simulated in JavaScript
+          for demo purposes. In production, these would connect to real AI models and enterprise systems
+          (WFM, Outlook/Exchange, HRMS, etc.).
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    Smart Absence – AI-Driven Attendance & WFM Prototype • Designed for EXL-style operations demos
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

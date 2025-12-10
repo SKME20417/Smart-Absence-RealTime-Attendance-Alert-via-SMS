@@ -1,0 +1,11 @@
+employee_id,employee_name,department,queue,skill_group,shift_start,shift_end,scheduled_hours,absence_date,is_absent,absence_reason_text,sms_text,channel
+EMP101,Amit Sharma,Health Insurance,Claims,Claims_L1,2025-12-10T09:00,2025-12-10T18:00,9,2025-12-10,1,"Not feeling well, high fever","Hi, this is EMP101. I am not feeling well today, have high fever. Won't be able to join my shift.","SMS"
+EMP102,Priya Verma,Health Insurance,Customer Service,Voice_L1,2025-12-10T13:00,2025-12-10T22:00,9,2025-12-10,1,"Family emergency","EMP102 here. Can't join my 1 PM shift due to a family emergency.","SMS"
+EMP103,Rahul Mehta,Life Insurance,Renewals,Renewals_L2,2025-12-09T09:00,2025-12-09T18:00,9,2025-12-09,1,"Stress and mental health","Hi, I need a mental health break today. Won't be able to log in.","SMS"
+EMP104,Neha Singh,P&C Insurance,Billing,Billing_L1,2025-12-08T10:00,2025-12-08T19:00,9,2025-12-08,1,"Medical appointment","I have a doctor's appointment today, won't be able to attend my shift.","SMS"
+EMP105,Rohan Gupta,Health Insurance,Customer Service,Voice_L1,2025-12-07T09:00,2025-12-07T18:00,9,2025-12-07,0,"","","SMS"
+EMP106,Anjali Nair,Life Insurance,Claims,Claims_L2,2025-12-06T09:00,2025-12-06T18:00,9,2025-12-06,1,"Food poisoning","I'm down with food poisoning, won't join today.","SMS"
+EMP107,Kiran Rao,P&C Insurance,Billing,Billing_L1,2025-12-05T13:00,2025-12-05T22:00,9,2025-12-05,1,"Family function outside town","Need to attend a family function, not available for the evening shift.","SMS"
+EMP108,Sneha Kulkarni,Health Insurance,Customer Service,Chat_L1,2025-12-04T09:00,2025-12-04T18:00,9,2025-12-04,1,"Cold and headache","Feeling unwell with cold and headache. Won't join today.","SMS"
+EMP109,Vikram Singh,Health Insurance,Claims,Claims_L1,2025-12-03T09:00,2025-12-03T18:00,9,2025-12-03,0,"","","SMS"
+EMP110,Alok Jain,Life Insurance,Renewals,Renewals_L1,2025-12-02T09:00,2025-12-02T18:00,9,2025-12-02,1,"Stress, burnout","Feeling very stressed and need a day off.","SMS"
